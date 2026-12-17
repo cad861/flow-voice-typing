@@ -13,14 +13,16 @@
 		A1004 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2004; };
 		A1005 /* WhisperService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2005; };
 		A1006 /* ClaudeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2006; };
+		A1007 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A2007; };
 		A1008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2008; };
-		A1009 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A2009; };
-		A1010 /* FlowKeyboardExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2010; };
-		A1011 /* FlowKeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2011; };
-		A1012 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2012; };
-		A1013 /* WhisperService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2013; };
-		A1014 /* ClaudeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2014; };
+		A1009 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2009; };
+		A1010 /* FlowKeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2010; };
+		A1011 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2011; };
+		A1012 /* WhisperService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2012; };
+		A1013 /* ClaudeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2013; };
+		A1014 /* FlowKeyboardExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2014; };
 		A1015 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A2015; };
+		A1016 /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A2016; };
 		A1017 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2017; };
 /* End PBXBuildFile section */
 
@@ -31,107 +33,58 @@
 		A2004 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
 		A2005 /* WhisperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhisperService.swift; sourceTree = "<group>"; };
 		A2006 /* ClaudeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeService.swift; sourceTree = "<group>"; };
-		A2007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A2007 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
 		A2008 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A2009 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = text.plist.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
-		A2010 /* FlowKeyboardExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowKeyboardExtension.swift; sourceTree = "<group>"; };
-		A2011 /* FlowKeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowKeyboardViewController.swift; sourceTree = "<group>"; };
-		A2012 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
-		A2013 /* WhisperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhisperService.swift; sourceTree = "<group>"; };
-		A2014 /* ClaudeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeService.swift; sourceTree = "<group>"; };
-		A2015 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = text.plist.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
-		A2016 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A2009 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A2010 /* FlowKeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowKeyboardViewController.swift; sourceTree = "<group>"; };
+		A2011 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
+		A2012 /* WhisperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhisperService.swift; sourceTree = "<group>"; };
+		A2013 /* ClaudeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeService.swift; sourceTree = "<group>"; };
+		A2014 /* FlowKeyboardExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowKeyboardExtension.swift; sourceTree = "<group>"; };
+		A2015 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
+		A2016 /* MainInterface.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = MainInterface.storyboard; sourceTree = "<group>"; };
 		A2017 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A2018 /* Flow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Flow.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A2019 /* FlowKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.plug-in"; includeInIndex = 0; path = FlowKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2020 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A2021 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A2022 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Base; sourceTree = "<group>"; };
+		A2023 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Base; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
-		A3001 = {
-			isa = PBXGroup;
-			children = (
-				A3002 /* Flow */,
-				A3003 /* FlowKeyboard */,
-				A3004 /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		A3002 /* Flow */ = {
-			isa = PBXGroup;
-			children = (
-				A2001 /* AppDelegate.swift */,
-				A2002 /* SceneDelegate.swift */,
-				A2003 /* FlowViewController.swift */,
-				A2004 /* WaveformView.swift */,
-				A2005 /* WhisperService.swift */,
-				A2006 /* ClaudeService.swift */,
-				A2007 /* Info.plist */,
-				A2008 /* Assets.xcassets */,
-				A2009 /* Main.storyboard */,
-			);
-			path = Flow;
-			sourceTree = "<group>";
-		};
-		A3003 /* FlowKeyboard */ = {
-			isa = PBXGroup;
-			children = (
-				A2010 /* FlowKeyboardExtension.swift */,
-				A2011 /* FlowKeyboardViewController.swift */,
-				A2012 /* WaveformView.swift */,
-				A2013 /* WhisperService.swift */,
-				A2014 /* ClaudeService.swift */,
-				A2015 /* Main.storyboard */,
-				A2016 /* Info.plist */,
-				A2017 /* Assets.xcassets */,
-			);
-			path = FlowKeyboard;
-			sourceTree = "<group>";
-		};
-		A3004 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				A2018 /* Flow.app */,
-				A2019 /* FlowKeyboard.appex */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
+		A3100 /* Flow project root */ = {isa = PBXGroup; children = (); name = Flow project root; path = ; sourceTree = "<group>"; };
+		A3101 /* Flow */ = {isa = PBXGroup; children = (); name = Flow; path = Flow; sourceTree = "<group>"; };
+		A3102 /* FlowKeyboard */ = {isa = PBXGroup; children = (); name = FlowKeyboard; path = FlowKeyboard; sourceTree = "<group>"; };
+		A3201 /* Flow subdir */ = {isa = PBXGroup; children = (); name = Flow subdir; path = Flow; sourceTree = "<group>"; };
+		A3301 /* Products */ = {isa = PBXGroup; children = (); name = Products; path = Products; sourceTree = "<group>"; };
+		A3401 /* FlowKeyboard subdir */ = {isa = PBXGroup; children = (); name = FlowKeyboard subdir; path = FlowKeyboard; sourceTree = "<group>"; };
+		A3501 /* Products */ = {isa = PBXGroup; children = (); name = Products; path = Products; sourceTree = "<group>"; };
+		A7001 /* Project root */ = {isa = PBXGroup; children = (); name = Project root; path = ; sourceTree = "<group>"; };
+		A7002 /* Products */ = {isa = PBXGroup; children = (); name = Products; path = Products; sourceTree = "<group>"; };
+		A7003 /* Products */ = {isa = PBXGroup; children = (); name = Products; path = Products; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
 		A4001 /* Flow */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A5001;
-			buildPhases = (
-				A6001 /* Sources */,
-				A6002 /* Frameworks */,
-				A6003 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
+			buildConfigurationList = A9001 /* Build configuration list for PBXNativeTarget "Flow" */;
+			buildPhases = (A5001, A5002, A5003);
+			buildRules = ();
+			dependencies = (A6001);
 			name = Flow;
 			productName = Flow;
-			productReference = A2018 /* Flow.app */;
+			productReference = A8001 /* Flow.app */;
 			productType = "com.apple.product-type.application";
 		};
 		A4002 /* FlowKeyboard */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A5002;
-			buildPhases = (
-				A6004 /* Sources */,
-				A6005 /* Frameworks */,
-				A6006 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
+			buildConfigurationList = A9004 /* Build configuration list for PBXNativeTarget "FlowKeyboard" */;
+			buildPhases = (A5004, A5005, A5006);
+			buildRules = ();
+			dependencies = ();
 			name = FlowKeyboard;
 			productName = FlowKeyboard;
-			productReference = A2019 /* FlowKeyboard.appex */;
-			productType = "com.apple.product-type.app-extension";
+			productReference = A8002 /* FlowKeyboard.framework */;
+			productType = "com.apple.product-type.framework";
 		};
 /* End PBXNativeTarget section */
 
@@ -139,44 +92,50 @@
 		A7001 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 1500;
+				BuildIndependentConfigurationsOnDemand = 0;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A4001 = {
+						CreatedOnToolsVersion = 16.0;
+						LastSwiftMigration = 1600;
+					};
+					A4002 = {
+						CreatedOnToolsVersion = 16.0;
+						LastSwiftMigration = 1600;
+					};
+				};
 			};
-			buildConfigurationList = A8001;
-			compatibilityVersion = "Xcode 14.0";
+			buildConfigurationList = A9007 /* Build configuration list for PBXProject "Flow" */;
+			compatibilityVersion = "Xcode 16.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
-			knownRegions = (
-				en,
-				Base,
-			);
-			mainGroup = A3001;
-			productRefGroup = A3004 /* Products */;
+			installedProductSourceCodes = {};
+			knownRegions = (en, Base);
+			mainGroup = A7001;
+			productRefGroup = A3301 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (
-				A4001 /* Flow */,
-				A4002 /* FlowKeyboard */,
-			);
+			targets = (A4001, A4002);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		A6003 /* Resources */ = {
+		A5003 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1007 /* Main.storyboard in Resources */,
 				A1008 /* Assets.xcassets in Resources */,
-				A1009 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A6006 /* Resources */ = {
+		A5006 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				A1015 /* Main.storyboard in Resources */,
+				A1016 /* MainInterface.storyboard in Resources */,
 				A1017 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -184,7 +143,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		A6001 /* Sources */ = {
+		A5001 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -197,109 +156,68 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A6004 /* Sources */ = {
+		A5004 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1010 /* FlowKeyboardExtension.swift in Sources */,
-				A1011 /* FlowKeyboardViewController.swift in Sources */,
-				A1012 /* WaveformView.swift in Sources */,
-				A1013 /* WhisperService.swift in Sources */,
-				A1014 /* ClaudeService.swift in Sources */,
+				A1009 /* AppDelegate.swift in Sources */,
+				A1010 /* FlowKeyboardViewController.swift in Sources */,
+				A1011 /* WaveformView.swift in Sources */,
+				A1012 /* WhisperService.swift in Sources */,
+				A1013 /* ClaudeService.swift in Sources */,
+				A1014 /* FlowKeyboardExtension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXFrameworksBuildPhase section */
-		A6002 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
+/* Begin PBXTargetDependency section */
+		A6001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A4002 /* FlowKeyboard */;
+			targetProxy = A6101 /* PBXProxyObject */;
 		};
-		A6005 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
+/* End PBXTargetDependency section */
+
+/* Begin PBXProxyObject section */
+		A6101 /* PBXProxyObject */ = {
+			isa = PBXProxyObject;
+			proxyType = 1;
+			remoteGlobalIDString = A4002;
+			remoteInfo = FlowKeyboard;
 		};
-/* End PBXFrameworksBuildPhase section */
+/* End PBXProxyObject section */
+
+/* Begin PBXReferenceProxy section */
+		A8001 /* Flow.app */ = {
+			isa = PBXReferenceProxy;
+			path = Flow.app;
+			remoteRef = A6101 /* PBXProxyObject */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A8002 /* FlowKeyboard.framework */ = {
+			isa = PBXReferenceProxy;
+			path = FlowKeyboard.framework;
+			remoteRef = A6101 /* PBXProxyObject */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin XCBuildConfiguration section */
-		A9001 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-			};
-			name = Debug;
-		};
-		A9002 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = YES;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				SDKROOT = iphoneos;
-				SWIFT_COMPILATION_MODE = "wholetoolchain";
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		A9003 /* Debug */ = {
+		A9002 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Flow/Flow.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = ../Flow/Info.plist;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_FILE = Flow/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Flow \316\260 Voice Typing";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -312,21 +230,20 @@
 			};
 			name = Debug;
 		};
-		A9004 /* Release */ = {
+		A9003 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Flow/Flow.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = ../Flow/Info.plist;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_FILE = Flow/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Flow \316\260 Voice Typing";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -342,75 +259,91 @@
 		A9005 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = FlowKeyboard/FlowKeyboard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = FlowKeyboard/Info.plist;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).FlowKeyboard";
+				PRODUCT_BUNDLE_IDENTIFIER = com.flowapp.FlowKeyboard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
 		A9006 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = FlowKeyboard/FlowKeyboard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = FlowKeyboard/Info.plist;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).FlowKeyboard";
+				PRODUCT_BUNDLE_IDENTIFIER = com.flowapp.FlowKeyboard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A8001 /* Build configuration list for PBXProject "Flow" */ = {
+		A9001 /* Build configuration list for PBXNativeTarget "Flow" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A9001 /* Debug */,
-				A9002 /* Release */,
+				A9002 /* Debug */,
+				A9003 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A5001 /* Build configuration list for PBXNativeTarget "Flow" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A9003 /* Debug */,
-				A9004 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		A5002 /* Build configuration list for PBXNativeTarget "FlowKeyboard" */ = {
+		A9004 /* Build configuration list for PBXNativeTarget "FlowKeyboard" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A9005 /* Debug */,
 				A9006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A9007 /* Build configuration list for PBXProject "Flow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A9002 /* Debug */,
+				A9003 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

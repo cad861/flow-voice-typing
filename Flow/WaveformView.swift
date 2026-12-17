@@ -11,7 +11,7 @@ class WaveformView: UIView {
     private var audioEngine: AVAudioEngine?
     private var tapMeasurement: AVAudioNodeTapMeasurement?
     private var isRecording = false
-    private var peaks: [Float] = Array(repeating: 0.0, count: 100)
+    var peaks: [Float] = Array(repeating: 0.0, count: 100)
     
     override init(frame: CGRect) {
         super.init(frame: frame)

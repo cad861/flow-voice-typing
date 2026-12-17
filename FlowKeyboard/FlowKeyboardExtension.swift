@@ -17,7 +17,7 @@ class FlowKeyboardExtension: UIResponder {
         window = UIWindow(frame: UIScreen.main.bounds)
         
         // Set the keyboard view controller as the root
-        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        let storyboard = UIStoryboard(name: "MainInterface", bundle: nil)
         let viewController = storyboard.instantiateViewController(withIdentifier: "FlowKeyboardViewController")
         window?.rootViewController = viewController
         

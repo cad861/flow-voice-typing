@@ -12,6 +12,7 @@ class FlowViewController: UIViewController {
     @IBOutlet weak var recordButton: UIButton!
     
     private var audioEngine: AVAudioEngine?
+    private var audioRecorder: AVAudioRecorder?
     private var isRecording = false
     private var audioFileURL: URL?
     private var tempDirectory: URL?
@@ -49,10 +50,47 @@ class FlowViewController: UIViewController {
         tempDirectory = tempDir
         audioFileURL = tempDir.appendingPathComponent("recording_\(UUID().uuidString).wav")
         
-        // Start audio recording
-        audioEngine = AVAudioEngine()
+        // Configure audio session
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+            try AVAudioSession.sharedInstance().setActive(true)
+        } catch {
+            print("Error setting up audio session: \(error)")
+            isRecording = false
+            recordButton.setTitle("Hold to Record", for: .normal)
+            recordButton.backgroundColor = .systemBlue
+            return
+        }
+        
+        // Start recording to file
+        let recordingSettings: [String: Any] = [
+            AVFormatIDKey: Int(kAudioFormatLinearPCM),
+            AVSampleRateKey: 16000.0,
+            AVNumberOfChannelsKey: 1,
+            AVLinearPCMBitDepthKey: 16,
+            AVLinearPCMIsFloatKey: false
+        ]
+        
+        do {
+            audioRecorder = try AVAudioRecorder(url: audioFileURL!, settings: recordingSettings)
+            audioRecorder?.isMeteringEnabled = true
+            audioRecorder?.record()
+            
+            // Start waveform visualization
+            setupWaveformVisualization()
+            
+        } catch {
+            print("Error starting recording: \(error)")
+            isRecording = false
+            recordButton.setTitle("Hold to Record", for: .normal)
+            recordButton.backgroundColor = .systemBlue
+        }
+    }
+    
+    private func setupWaveformVisualization() {
         let tapInterval = AVAudioFrameCount(10)
         
+        audioEngine = AVAudioEngine()
         do {
             try AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
             try AVAudioSession.sharedInstance().setActive(true)
@@ -80,19 +118,22 @@ class FlowViewController: UIViewController {
             try audioEngine!.start()
             
         } catch {
-            print("Error starting audio session: \(error)")
-            isRecording = false
-            recordButton.setTitle("Hold to Record", for: .normal)
-            recordButton.backgroundColor = .systemBlue
+            print("Error starting audio engine: \(error)")
         }
     }
     
     private func stopRecording() {
-        guard let engine = audioEngine, let audioURL = audioFileURL else { return }
+        // Stop waveform visualization
+        if let engine = audioEngine {
+            engine.inputNode.removeTap(engine.inputNode.onBus)
+            engine.stop()
+            audioEngine = nil
+        }
         
-        engine.inputNode.removeTap(engine.inputNode.onBus)
-        engine.stop()
-        audioEngine = nil
+        // Stop file recording
+        audioRecorder?.stop()
+        audioRecorder = nil
+        
         isRecording = false
         recordButton.setTitle("Hold to Record", for: .normal)
         recordButton.backgroundColor = .systemBlue
@@ -100,7 +141,7 @@ class FlowViewController: UIViewController {
         // Process the recording
         Task {
             do {
-                let text = try await WhisperService.shared.transcribe(audioURL: audioURL)
+                let text = try await WhisperService.shared.transcribe(audioURL: audioFileURL!)
                 DispatchQueue.main.async { [weak self] in
                     self?.presentTranscriptionResult(text)
                 }
