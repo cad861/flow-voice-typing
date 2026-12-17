@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="EHf-IW-A2E">
+            <objects>
+                <viewController id="01J-lp-oVM" customClass="FlowKeyboardViewController" customModule="FlowKeyboard" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="Llq-ho-DBa"/>
+                        <viewControllerLayoutGuide type="bottom" id="Hxq-1F-DbR"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="250"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="waveformView" customClass="WaveformView" customModule="Flow">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="60"/>
+                                <color key="backgroundColor" white="0.933" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="60" id="kb-waveform-height"/>
+                                </constraints>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="recordButton">
+                                <rect key="frame" x="146.67" y="70" width="100" height="100"/>
+                                <color key="backgroundColor" red="0.294" green="0.588" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="100" id="kb-record-width"/>
+                                    <constraint firstAttribute="height" constant="100" id="kb-record-height"/>
+                                </constraints>
+                                <state key="normal" title="Hold to Record"/>
+                                <connections>
+                                    <action selector="recordButtonTapped:" destination="01J-lp-oVM" eventType="touchDown" id="kb-record-action"/>
+                                    <action selector="recordButtonReleased:" destination="01J-lp-oVM" eventType="touchUpInside" id="kb-record-release"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="waveformView" firstAttribute="top" secondItem="Llq-ho-DBa" secondAttribute="top" id="kb-waveform-top"/>
+                            <constraint firstItem="waveformView" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="kb-waveform-leading"/>
+                            <constraint firstItem="waveformView" firstAttribute="trailing" secondItem="Ze5-6b-2t3" secondAttribute="trailing" id="kb-waveform-trailing"/>
+                            <constraint firstItem="recordButton" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="kb-record-centerX"/>
+                            <constraint firstItem="recordButton" firstAttribute="top" secondItem="waveformView" secondAttribute="bottom" constant="10" id="kb-record-top"/>
+                            <constraint firstItem="Hxq-1F-DbR" firstAttribute="top" secondItem="recordButton" secondAttribute="bottom" constant="80" id="kb-record-bottom"/>
+                        </constraints>
+                    </view>
+                    <extendedEdge key="edgesForExtendedLayout" bottom="YES"/>
+                    <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+                    <size key="freeformSize" width="393" height="250"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-EaR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1" y="1"/>
+        </scene>
+    </scenes>
+</document>

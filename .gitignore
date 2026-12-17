@@ -1,0 +1,108 @@
+# Xcode
+#
+# gitignore contributors: see gitignore.io examples for further details.
+
+# OS
+.DS_Store
+
+# Xcode
+#
+# gitignore.io examples for further details:
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata
+*.xccheckout
+*.moved-aside
+DerivedData
+*.hmap
+*.ipa
+*.xcuserstate
+*.xcscmblueprint
+*.xcworkspace
+!default.xcworkspace
+
+# CocoaPods
+#
+# We recommend against adding the Pods directory to your .gitignore. However
+# you should judge for yourself, the pros and cons are mentioned at:
+# https://guides.cocoapods.org/using/using-cocoapods.html#should-i-check-the-pods-directory-into-source-control
+#
+# Pods/
+#
+# Add this line if you want to avoid checking in source code from the Xcode workspace
+# *.xcworkspace
+
+# Carthage
+#
+# Add this line if you want to avoid checking in source code from Carthage dependencies.
+# Carthage/Checkouts
+# Carthage/Build
+
+# fastlane
+#
+# It is recommended to not store the screenshots in the git repo.
+# Instead, use fastlane to re-generate the screenshots whenever they are needed.
+# For more information about the recommended setup visit:
+# https://github.com/fastlane/fastlane#github
+
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# Code Injection
+#
+# After new injection files are created, they are added to the project but not checked in.
+# For more information about the recommended setup visit:
+# https://github.com/shaps80/CodeInjection
+
+CodeInjection
+
+# SwiftLint
+.swiftlint.yml
+
+# Swift Package Manager
+#
+# Add this line if you want to avoid checking in source code from Swift Package Manager dependencies.
+# Packages
+# .swiftpm
+# build
+
+# swiftformat
+.swiftformat
+
+# SwiftGen
+swiftgen.yml
+
+# SwiftLint
+.swiftlint.yml
+
+# SwiftGen
+swiftgen.yml
+
+# SwiftFormat
+.swiftformat
+
+# SwiftGen
+swiftgen.yml
+
+# SwiftLint
+.swiftlint.yml
+
+# SwiftGen
+swiftgen.yml
+
+# SwiftFormat
+.swiftformat
+
+# SwiftGen
+swiftgen.yml
+
+# SwiftLint
+.swiftlint.yml
