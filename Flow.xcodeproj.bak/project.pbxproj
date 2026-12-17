@@ -1,0 +1,406 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03F5B5EECCC34E02BCC5E8DA /* ClaudeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFFA167BC5C84C5EBBF326E2 /* ClaudeService.swift */; };
+		19FF0485BE834E9CAB5B8ED0 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30B566D71F7D48119B94BC3F /* WaveformView.swift */; };
+		2D450F12D01942A88F695916 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C144A8A609049388BC7D1BD /* WaveformView.swift */; };
+		3A93626DA889467DA1619409 /* ClaudeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DCC3390823048438D87DE38 /* ClaudeService.swift */; };
+		400788F109A14E4ABDD57C3E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F49C839176F345F888024FE1 /* Assets.xcassets */; };
+		5340D008B813408A8BF9ED9B /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32456EDE6004927A0F10772 /* SceneDelegate.swift */; };
+		57551ED59A3A4CCDA4EFACC8 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6E30FEBEA5984BD987F25FA9 /* Main.storyboard */; };
+		60A250A17D1348E6943B1B58 /* FlowKeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A25A524CFB994ED6BB7E0FAB /* FlowKeyboardViewController.swift */; };
+		6192AE86941443DCAD6B264D /* WhisperService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38F562DC4504EED82EDE405 /* WhisperService.swift */; };
+		7956FFA717A74ADF9324A347 /* FlowViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB73A0EAE7BD4EFEA50EDDC7 /* FlowViewController.swift */; };
+		7B36AD498C6342119B07501E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C993D0ECF32425285465D27 /* AppDelegate.swift */; };
+		884BEE970BEF4BF182BFBD83 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3EB1897CCC064FC884303934 /* Assets.xcassets */; };
+		89EAA4DEDFCB4CF5B4B21C6B /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 682AD6F94C51413898F833DA /* Main.storyboard */; };
+		A25C7E7B0ED54D889619B9A7 /* WhisperService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F06AA8D6B0423EBD77BB57 /* WhisperService.swift */; };
+		CAD0AF6D4B1F469E8BEE239A /* FlowKeyboardExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF8B74C636F747B5B3676CE2 /* FlowKeyboardExtension.swift */; };
+		E6793F312C14411EB172FA0B /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B56DAD761AD84A06A15F1BB3 /* MainInterface.storyboard */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		2C993D0ECF32425285465D27 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		30B566D71F7D48119B94BC3F /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
+		3E618E17B7034A17858440FC /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Base; sourceTree = "<group>"; };
+		3EB1897CCC064FC884303934 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5DCC3390823048438D87DE38 /* ClaudeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeService.swift; sourceTree = "<group>"; };
+		682AD6F94C51413898F833DA /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
+		6C144A8A609049388BC7D1BD /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
+		6E30FEBEA5984BD987F25FA9 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
+		8BCA29D15A2C4F4CB9D3B36E /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Base; sourceTree = "<group>"; };
+		A25A524CFB994ED6BB7E0FAB /* FlowKeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowKeyboardViewController.swift; sourceTree = "<group>"; };
+		A32456EDE6004927A0F10772 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		B38F562DC4504EED82EDE405 /* WhisperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhisperService.swift; sourceTree = "<group>"; };
+		B56DAD761AD84A06A15F1BB3 /* MainInterface.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = MainInterface.storyboard; sourceTree = "<group>"; };
+		BF8B74C636F747B5B3676CE2 /* FlowKeyboardExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowKeyboardExtension.swift; sourceTree = "<group>"; };
+		CC0A59B007454918AF5C5A82 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CDCBFB9C4C8A49B9B956A1B5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DFFA167BC5C84C5EBBF326E2 /* ClaudeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeService.swift; sourceTree = "<group>"; };
+		EB73A0EAE7BD4EFEA50EDDC7 /* FlowViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowViewController.swift; sourceTree = "<group>"; };
+		F49C839176F345F888024FE1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F7F06AA8D6B0423EBD77BB57 /* WhisperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhisperService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1AC6B6E4ECD9463685AF3259 /* Flow project root */ = {
+			isa = PBXGroup;
+			children = (
+				38872141C338452387207211 /* Flow */,
+				8641714591A24B1E8618C867 /* FlowKeyboard */,
+			);
+			name = "Flow project root";
+			path = "";
+			sourceTree = "<group>";
+		};
+		38872141C338452387207211 /* Flow */ = {
+			isa = PBXGroup;
+			children = (
+				2C993D0ECF32425285465D27 /* AppDelegate.swift */,
+				A32456EDE6004927A0F10772 /* SceneDelegate.swift */,
+				EB73A0EAE7BD4EFEA50EDDC7 /* FlowViewController.swift */,
+				6C144A8A609049388BC7D1BD /* WaveformView.swift */,
+				B38F562DC4504EED82EDE405 /* WhisperService.swift */,
+				DFFA167BC5C84C5EBBF326E2 /* ClaudeService.swift */,
+				6E30FEBEA5984BD987F25FA9 /* Main.storyboard */,
+				3EB1897CCC064FC884303934 /* Assets.xcassets */,
+				CC0A59B007454918AF5C5A82 /* Info.plist */,
+			);
+			name = Flow;
+			path = Flow;
+			sourceTree = "<group>";
+		};
+		8641714591A24B1E8618C867 /* FlowKeyboard */ = {
+			isa = PBXGroup;
+			children = (
+				A25A524CFB994ED6BB7E0FAB /* FlowKeyboardViewController.swift */,
+				30B566D71F7D48119B94BC3F /* WaveformView.swift */,
+				F7F06AA8D6B0423EBD77BB57 /* WhisperService.swift */,
+				5DCC3390823048438D87DE38 /* ClaudeService.swift */,
+				BF8B74C636F747B5B3676CE2 /* FlowKeyboardExtension.swift */,
+				(
+					682AD6F94C51413898F833DA /* Main.storyboard */,
+					B56DAD761AD84A06A15F1BB3 /* MainInterface.storyboard */,
+				),
+				F49C839176F345F888024FE1 /* Assets.xcassets */,
+				CDCBFB9C4C8A49B9B956A1B5 /* Info.plist */,
+			);
+			name = FlowKeyboard;
+			path = FlowKeyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		551C08070E944515A1C5BF43 /* Flow */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 091C413D0E58491CA555C1E0 /* Build configuration list for PBXNativeTarget "Flow" */;
+			buildPhases = (
+				69D3E269E4594A99819CDBD1 /* Sources */,
+				86F209F3F1F8420795872493 /* Resources */,
+				ABDD418251944ED79B83BD6E,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4FDFA74164C64EC0BA24FB40 /* PBXTargetDependency */,
+			);
+			name = Flow;
+			productName = Flow;
+			productReference = 3FA1BCD4292946D3B09C44A9 /* Flow.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F45521F7D42E43ED89ABD927 /* FlowKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FDF935AB612D4C43A4A143A1 /* Build configuration list for PBXNativeTarget "FlowKeyboard" */;
+			buildPhases = (
+				9D7A5010440448DB95C867BA /* Sources */,
+				AA8D5D7A98FA4BB7A9EA8E79 /* Resources */,
+				DB11324F49764F0384151005,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlowKeyboard;
+			productName = FlowKeyboard;
+			productReference = 8CDF4F6BF33B4E9CA0A8489A /* FlowKeyboard.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		55575937FB9040D39BB093DA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = AC43E13040B545059D74790A /* Build configuration list for PBXProject "Flow" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1AC6B6E4ECD9463685AF3259 /* Flow project root */;
+			productRefGroup = 1AC6B6E4ECD9463685AF3259 /* Flow project root */;
+			projectRoot = "";
+			targets = (
+				551C08070E944515A1C5BF43 /* Flow */,
+				F45521F7D42E43ED89ABD927 /* FlowKeyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXProxyObject section */
+		6B768AE1473B4EAF8D0494ED = {
+			isa = PBXProxyObject;
+			containerPortal = 55575937FB9040D39BB093DA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F45521F7D42E43ED89ABD927 /* FlowKeyboard */;
+			remoteInfo = FlowKeyboard;
+		};
+/* End PBXProxyObject section */
+
+/* Begin PBXReferenceProxy section */
+		3FA1BCD4292946D3B09C44A9 /* Flow.app */ = {
+			isa = PBXReferenceProxy;
+			path = Flow.app;
+			remoteRef = 6B768AE1473B4EAF8D0494ED;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		8CDF4F6BF33B4E9CA0A8489A /* FlowKeyboard.framework */ = {
+			isa = PBXReferenceProxy;
+			path = FlowKeyboard.framework;
+			remoteRef = 6B768AE1473B4EAF8D0494ED;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
+
+/* Begin PBXResourcesBuildPhase section */
+		86F209F3F1F8420795872493 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				57551ED59A3A4CCDA4EFACC8 /* Main.storyboard in Resources */,
+				884BEE970BEF4BF182BFBD83 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA8D5D7A98FA4BB7A9EA8E79 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				89EAA4DEDFCB4CF5B4B21C6B /* Main.storyboard in Resources */,
+				E6793F312C14411EB172FA0B /* MainInterface.storyboard in Resources */,
+				400788F109A14E4ABDD57C3E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		69D3E269E4594A99819CDBD1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7B36AD498C6342119B07501E /* AppDelegate.swift in Sources */,
+				5340D008B813408A8BF9ED9B /* SceneDelegate.swift in Sources */,
+				7956FFA717A74ADF9324A347 /* FlowViewController.swift in Sources */,
+				2D450F12D01942A88F695916 /* WaveformView.swift in Sources */,
+				6192AE86941443DCAD6B264D /* WhisperService.swift in Sources */,
+				03F5B5EECCC34E02BCC5E8DA /* ClaudeService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9D7A5010440448DB95C867BA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				60A250A17D1348E6943B1B58 /* FlowKeyboardViewController.swift in Sources */,
+				19FF0485BE834E9CAB5B8ED0 /* WaveformView.swift in Sources */,
+				A25C7E7B0ED54D889619B9A7 /* WhisperService.swift in Sources */,
+				3A93626DA889467DA1619409 /* ClaudeService.swift in Sources */,
+				CAD0AF6D4B1F469E8BEE239A /* FlowKeyboardExtension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4FDFA74164C64EC0BA24FB40 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F45521F7D42E43ED89ABD927 /* FlowKeyboard */;
+			targetProxy = 6B768AE1473B4EAF8D0494ED;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		55575937FB9040D39BB093DADebug /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		55575937FB9040D39BB093DARelease /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		78DB717E4E12406E9A6AE279 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Flow/Flow.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Flow/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Flow \\316\\260 Voice Typing";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flowapp.Flow;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C26D51E1190E4EFEA7BEA5ED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = FlowKeyboard/FlowKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FlowKeyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flowapp.FlowKeyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E4C22817B6DB4E9CA98E21D9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = FlowKeyboard/FlowKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FlowKeyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flowapp.FlowKeyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		EB03DC1ED3804A1085601DA2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Flow/Flow.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Flow/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Flow \\316\\260 Voice Typing";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flowapp.Flow;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		091C413D0E58491CA555C1E0 /* Build configuration list for PBXNativeTarget "Flow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				78DB717E4E12406E9A6AE279 /* Debug */,
+				EB03DC1ED3804A1085601DA2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AC43E13040B545059D74790A /* Build configuration list for PBXProject "Flow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				55575937FB9040D39BB093DADebug /* Debug */,
+				55575937FB9040D39BB093DARelease /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FDF935AB612D4C43A4A143A1 /* Build configuration list for PBXNativeTarget "FlowKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C26D51E1190E4EFEA7BEA5ED /* Debug */,
+				E4C22817B6DB4E9CA98E21D9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 55575937FB9040D39BB093DA /* Project object */;
+}
