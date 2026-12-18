@@ -83,11 +83,8 @@
 				30B566D71F7D48119B94BC3F /* WaveformView.swift */,
 				F7F06AA8D6B0423EBD77BB57 /* WhisperService.swift */,
 				5DCC3390823048438D87DE38 /* ClaudeService.swift */,
-				BF8B74C636F747B5B3676CE2 /* FlowKeyboardExtension.swift */,
-				(
-					682AD6F94C51413898F833DA /* Main.storyboard */,
-					B56DAD761AD84A06A15F1BB3 /* MainInterface.storyboard */,
-				),
+				682AD6F94C51413898F833DA /* Main.storyboard */,
+				B56DAD761AD84A06A15F1BB3 /* MainInterface.storyboard */,
 				F49C839176F345F888024FE1 /* Assets.xcassets */,
 				CDCBFB9C4C8A49B9B956A1B5 /* Info.plist */,
 			);
@@ -192,6 +189,8 @@
 			files = (
 				57551ED59A3A4CCDA4EFACC8 /* Main.storyboard in Resources */,
 				884BEE970BEF4BF182BFBD83 /* Assets.xcassets in Resources */,
+				89EAA4DEDFCB4CF5B4B21C6B /* Main.storyboard in Resources */,
+				E6793F312C14411EB172FA0B /* MainInterface.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
