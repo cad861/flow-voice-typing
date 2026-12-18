@@ -46,6 +46,20 @@
 		EB73A0EAE7BD4EFEA50EDDC7 /* FlowViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowViewController.swift; sourceTree = "<group>"; };
 		F49C839176F345F888024FE1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F7F06AA8D6B0423EBD77BB57 /* WhisperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhisperService.swift; sourceTree = "<group>"; };
+		1D2A4AEEA2C84B09B08920C3AE9F8002 /* Flow.app */ = {
+			isa = PBXFileReference;
+			ext = app;
+			name = Flow.app;
+			path = Flow.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		800CB5CA5EFB4C98A456A56EAE4CDF0D /* FlowKeyboard.framework */ = {
+			isa = PBXFileReference;
+			ext = framework;
+			name = FlowKeyboard.framework;
+			path = FlowKeyboard.framework;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -110,7 +124,7 @@
 			);
 			name = Flow;
 			productName = Flow;
-			productReference = 3FA1BCD4292946D3B09C44A9 /* Flow.app */;
+			productReference = 1D2A4AEEA2C84B09B08920C3AE9F8002 /* Flow.app */;
 			productType = "com.apple.product-type.application";
 		};
 		F45521F7D42E43ED89ABD927 /* FlowKeyboard */ = {
@@ -127,7 +141,7 @@
 			);
 			name = FlowKeyboard;
 			productName = FlowKeyboard;
-			productReference = 8CDF4F6BF33B4E9CA0A8489A /* FlowKeyboard.framework */;
+			productReference = 800CB5CA5EFB4C98A456A56EAE4CDF0D /* FlowKeyboard.framework */;
 			productType = "com.apple.product-type.framework";
 		};
 /* End PBXNativeTarget section */
