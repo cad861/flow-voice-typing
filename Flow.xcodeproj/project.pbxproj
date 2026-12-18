@@ -157,15 +157,15 @@
 		};
 /* End PBXProject section */
 
-/* Begin PBXProxyObject section */
+/* Begin PBXContainerItemProxy section */
 		6B768AE1473B4EAF8D0494ED = {
-			isa = PBXProxyObject;
+			isa = PBXContainerItemProxy;
 			containerPortal = 55575937FB9040D39BB093DA /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = F45521F7D42E43ED89ABD927 /* FlowKeyboard */;
 			remoteInfo = FlowKeyboard;
 		};
-/* End PBXProxyObject section */
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXReferenceProxy section */
 		3FA1BCD4292946D3B09C44A9 /* Flow.app */ = {
