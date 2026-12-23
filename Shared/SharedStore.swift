@@ -32,6 +32,17 @@ enum SharedStore {
         return text
     }
 
+    /// Transcripts older than this are ignored by the keyboard.
+    static let transcriptMaxAge: TimeInterval = 10 * 60
+
+    /// The latest transcript, or nil if it is older than maxAge.
+    static func latestTranscript(maxAge: TimeInterval) -> String? {
+        guard let text = latestTranscript(),
+              let date = latestTranscriptDate(),
+              Date().timeIntervalSince(date) <= maxAge else { return nil }
+        return text
+    }
+
     static func latestTranscriptDate() -> Date? {
         defaults?.object(forKey: transcriptDateKey) as? Date
     }

@@ -9,6 +9,7 @@
 //
 
 import UIKit
+import ObjectiveC
 
 final class FlowKeyboardViewController: UIInputViewController {
 
@@ -38,7 +39,7 @@ final class FlowKeyboardViewController: UIInputViewController {
     // MARK: UI
 
     private func buildUI() {
-        guard let inputView = inputView else { return }
+        let container: UIView = view
 
         previewLabel.font = .preferredFont(forTextStyle: .footnote)
         previewLabel.textColor = .secondaryLabel
@@ -74,17 +75,17 @@ final class FlowKeyboardViewController: UIInputViewController {
         stack.axis = .vertical
         stack.spacing = 8
         stack.translatesAutoresizingMaskIntoConstraints = false
-        inputView.addSubview(stack)
+        container.addSubview(stack)
 
-        let height = inputView.heightAnchor.constraint(equalToConstant: 216)
+        let height = container.heightAnchor.constraint(equalToConstant: 216)
         height.priority = .defaultHigh
 
         NSLayoutConstraint.activate([
             height,
-            stack.topAnchor.constraint(equalTo: inputView.topAnchor, constant: 8),
-            stack.leadingAnchor.constraint(equalTo: inputView.leadingAnchor, constant: 8),
-            stack.trailingAnchor.constraint(equalTo: inputView.trailingAnchor, constant: -8),
-            stack.bottomAnchor.constraint(equalTo: inputView.bottomAnchor, constant: -8),
+            stack.topAnchor.constraint(equalTo: container.topAnchor, constant: 8),
+            stack.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 8),
+            stack.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -8),
+            stack.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -8),
             actionRow.heightAnchor.constraint(equalToConstant: 64),
             bottomRow.heightAnchor.constraint(equalToConstant: 44),
             nextKeyboardButton.widthAnchor.constraint(equalToConstant: 44),
@@ -106,7 +107,7 @@ final class FlowKeyboardViewController: UIInputViewController {
         if !hasFullAccess {
             previewLabel.text = "Turn on Allow Full Access for Flow in Settings › General › Keyboard."
             insertButton.isEnabled = false
-        } else if let text = SharedStore.latestTranscript() {
+        } else if let text = SharedStore.latestTranscript(maxAge: SharedStore.transcriptMaxAge) {
             previewLabel.text = "“\(text)”"
             insertButton.isEnabled = true
         } else {
@@ -124,7 +125,7 @@ final class FlowKeyboardViewController: UIInputViewController {
     }
 
     @objc private func insertTapped() {
-        guard let text = SharedStore.latestTranscript() else {
+        guard let text = SharedStore.latestTranscript(maxAge: SharedStore.transcriptMaxAge) else {
             refreshPreview()
             return
         }
@@ -138,14 +139,21 @@ final class FlowKeyboardViewController: UIInputViewController {
     @objc private func returnTapped() { textDocumentProxy.insertText("\n") }
 
     /// Keyboards have no supported API to open their containing app.
-    /// This walks the responder chain to the host UIApplication — a widely
-    /// used workaround that App Review may question. Returns false if it
-    /// could not find one.
+    /// This walks the responder chain and calls the host application's
+    /// openURL:options:completionHandler: through the Objective-C runtime,
+    /// because UIApplication.open is unavailable to app extensions.
+    /// (The one-argument openURL: does nothing on iOS 18+.) App Review may
+    /// question this. Returns false if no responder handles it; it cannot
+    /// tell whether the URL actually opened.
     private func openContainingApp(_ url: URL) -> Bool {
+        let selector = NSSelectorFromString("openURL:options:completionHandler:")
+        typealias OpenURL = @convention(c) (AnyObject, Selector, NSURL, NSDictionary, Any?) -> Void
         var responder: UIResponder? = self
         while let current = responder {
-            if let application = current as? UIApplication {
-                application.open(url, options: [:], completionHandler: nil)
+            if current.responds(to: selector),
+               let imp = class_getMethodImplementation(type(of: current), selector) {
+                let open = unsafeBitCast(imp, to: OpenURL.self)
+                open(current, selector, url as NSURL, NSDictionary(), nil)
                 return true
             }
             responder = current.next

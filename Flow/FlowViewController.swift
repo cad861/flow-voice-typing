@@ -231,6 +231,7 @@ final class FlowViewController: UIViewController {
 
     private func fail(with error: Error) {
         isTranscribing = false
+        try? FileManager.default.removeItem(at: recordingURL)
         setStatus(error.localizedDescription)
         updateUI()
     }
