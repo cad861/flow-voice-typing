@@ -4,48 +4,55 @@
 //
 
 import UIKit
-import AVFoundation
 
-class WaveformView: UIView {
-    
-    private var audioEngine: AVAudioEngine?
-    private var tapMeasurement: AVAudioNodeTapMeasurement?
-    private var isRecording = false
-    var peaks: [Float] = Array(repeating: 0.0, count: 100)
-    
+/// Scrolling bar visualisation of recent microphone levels (0...1).
+final class WaveformView: UIView {
+
+    private var levels: [CGFloat] = []
+    private let maxBars = 60
+    var barColor: UIColor = .systemBlue { didSet { setNeedsDisplay() } }
+
     override init(frame: CGRect) {
         super.init(frame: frame)
-        setupView()
+        commonInit()
     }
-    
+
     required init?(coder: NSCoder) {
         super.init(coder: coder)
-        setupView()
+        commonInit()
     }
-    
-    private func setupView() {
+
+    private func commonInit() {
         backgroundColor = .clear
+        isOpaque = false
+        contentMode = .redraw
     }
-    
-    override func draw(_ rect: CGRect) {
-        guard let ctx = UIGraphicsGetCurrentContext() else { return }
-        
-        ctx.clear(rect)
-        
-        let barWidth = rect.width / CGFloat(peaks.count)
-        
-        for (i, peak) in peaks.enumerated() {
-            let x = CGFloat(i) * barWidth
-            let barHeight = rect.height * peak
-            let y = rect.height - barHeight
-            
-            ctx.setFillColor(UIColor.systemBlue.withAlphaComponent(0.6).cgColor)
-            ctx.fill(CGRect(x: x, y: y, width: barWidth - 1, height: barHeight))
-        }
-    }
-    
-    func reset() {
-        peaks = Array(repeating: 0.0, count: 100)
+
+    func add(level: CGFloat) {
+        levels.append(max(0, min(1, level)))
+        if levels.count > maxBars { levels.removeFirst(levels.count - maxBars) }
         setNeedsDisplay()
+    }
+
+    func reset() {
+        levels.removeAll()
+        setNeedsDisplay()
+    }
+
+    override func draw(_ rect: CGRect) {
+        guard let context = UIGraphicsGetCurrentContext() else { return }
+        let slot = rect.width / CGFloat(maxBars)
+        let barWidth = max(1, slot * 0.6)
+        let midY = rect.midY
+        context.setFillColor(barColor.cgColor)
+
+        let start = maxBars - levels.count
+        for (index, level) in levels.enumerated() {
+            let height = max(2, level * rect.height)
+            let x = CGFloat(start + index) * slot + (slot - barWidth) / 2
+            let bar = CGRect(x: x, y: midY - height / 2, width: barWidth, height: height)
+            context.addPath(UIBezierPath(roundedRect: bar, cornerRadius: barWidth / 2).cgPath)
+        }
+        context.fillPath()
     }
 }

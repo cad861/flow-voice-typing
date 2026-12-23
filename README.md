@@ -1,44 +1,23 @@
 # Flow
 
-A voice-to-text transcription app for iOS that uses Whisper and Claude for speech recognition.
+Voice typing for iOS: record in the Flow app, transcribe with OpenAI Whisper, insert anywhere with the Flow keyboard.
 
-## Features
+## How it works
 
-- Real-time waveform visualization
-- Hold-to-record functionality
-- Transcription using OpenAI Whisper API
-- Transcription using Anthropic Claude API
-- Copy transcription to clipboard
-- Clean, minimal UI
+iOS does not let custom keyboards use the microphone, so:
+
+1. In the Flow keyboard, tap **Record**. It opens the Flow app (`flowvoice://record`) and starts recording.
+2. Tap **Stop**. The app transcribes with Whisper, saves the text to the shared App Group (`group.com.flowapp.Flow`), and copies it to the clipboard.
+3. Switch back to your app and tap **Insert** on the Flow keyboard.
 
 ## Setup
 
-1. Open the project in Xcode
-2. Update the API keys in `WhisperService.swift` and `ClaudeService.swift`:
-   - Replace `your-api-key-here` with your OpenAI API key
-   - Replace `your-api-key-here` with your Anthropic API key
-3. Update the bundle identifier to match your team
-4. Build and run on a physical device (required for microphone access)
+1. Open `Flow.xcodeproj`. For **both** targets (Flow, FlowKeyboard), go to Signing & Capabilities and pick your Team. Automatic signing registers the App Group.
+2. Run on your iPhone. In the app, tap **API Key** and paste your OpenAI key (stored in the Keychain).
+3. Settings › General › Keyboard › Keyboards › Add New Keyboard › Flow, then turn on **Allow Full Access** (needed to read the shared App Group).
 
-## Project Structure
+## Structure
 
-- `Flow/` - Main app
-  - `FlowViewController.swift` - Main view controller
-  - `WaveformView.swift` - Waveform visualization
-  - `WhisperService.swift` - OpenAI Whisper API integration
-  - `ClaudeService.swift` - Anthropic Claude API integration
-- `FlowKeyboard/` - Keyboard extension
-  - `FlowKeyboardViewController.swift` - Keyboard view controller
-  - `WaveformView.swift` - Waveform visualization
-  - `WhisperService.swift` - OpenAI Whisper API integration
-  - `ClaudeService.swift` - Anthropic Claude API integration
-
-## Requirements
-
-- iOS 15.0+
-- Xcode 15.0+
-- Physical device (simulator does not support microphone)
-
-## License
-
-MIT
+- `Flow/` - app: recording, Whisper, Keychain, waveform
+- `FlowKeyboard/` - keyboard extension (`UIInputViewController`, no mic)
+- `Shared/SharedStore.swift` - App Group storage, compiled into both targets
