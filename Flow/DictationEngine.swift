@@ -28,7 +28,8 @@ final class DictationEngine: NSObject {
     private(set) var lastError: String?
     private(set) var sessionEndsAt: Date?
 
-    private let engine = AVAudioEngine()
+    /// Recreated after a media-services reset, as Apple requires.
+    private var engine = AVAudioEngine()
     private let writeLock = NSLock()
     private var audioFile: AVAudioFile?
     private var recordingURL: URL?
@@ -39,7 +40,9 @@ final class DictationEngine: NSObject {
     private var tapFormat: AVAudioFormat?
     private var writeFailed = false
     private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
-    private var isRestarting = false
+    /// True between an interruption's .began and .ended; the audio session
+    /// can't be reactivated then, so engine restarts must wait.
+    private var isInterrupted = false
 
     private override init() {
         super.init()
@@ -49,9 +52,8 @@ final class DictationEngine: NSObject {
         NotificationCenter.default.addObserver(self, selector: #selector(handleInterruption(_:)),
                                                name: AVAudioSession.interruptionNotification, object: nil)
         // Headphones/Bluetooth/sample-rate changes stop the engine; restart it.
-        NotificationCenter.default.addObserver(self, selector: #selector(handleEngineReset(_:)),
-                                               name: .AVAudioEngineConfigurationChange, object: engine)
-        NotificationCenter.default.addObserver(self, selector: #selector(handleEngineReset(_:)),
+        observeConfigurationChanges(of: engine)
+        NotificationCenter.default.addObserver(self, selector: #selector(handleMediaServicesReset(_:)),
                                                name: AVAudioSession.mediaServicesWereResetNotification, object: nil)
         SharedStore.state = .idle
         SharedStore.setSession(activeUntil: nil)
@@ -155,9 +157,7 @@ final class DictationEngine: NSObject {
     /// interruption. An in-progress recording is finished first, because the
     /// audio format may have changed. Ends the session if restart fails.
     private func restartEngine() {
-        guard isSessionActive, !isRestarting else { return }
-        isRestarting = true
-        defer { isRestarting = false }
+        guard isSessionActive, !isInterrupted else { return }
         if state == .recording { stopAndTranscribe() }
         engine.stop()
         engine.inputNode.removeTap(onBus: 0)
@@ -322,8 +322,10 @@ final class DictationEngine: NSObject {
             switch type {
             case .began:
                 // Phone call / Siri: keep what was said so far, keep the session.
+                self.isInterrupted = true
                 if self.state == .recording { self.stopAndTranscribe() }
             case .ended:
+                self.isInterrupted = false
                 guard self.isSessionActive else { return }
                 do {
                     try AVAudioSession.sharedInstance().setActive(true)
@@ -341,9 +343,32 @@ final class DictationEngine: NSObject {
         DispatchQueue.main.async {
             // Our own restart can post another change; only act if the engine
             // really stopped (or media services were reset).
-            if note.name == .AVAudioEngineConfigurationChange, self.engine.isRunning { return }
+            // Never restart mid-interruption: setActive(true) would throw and
+            // end the session; the .ended handler restarts instead.
+            guard !self.isInterrupted, !self.engine.isRunning else { return }
             self.restartEngine()
         }
+    }
+
+    /// Apple: after a media-services reset, discard and recreate the engine
+    /// and its nodes, then reconfigure the audio session.
+    @objc private func handleMediaServicesReset(_ note: Notification) {
+        DispatchQueue.main.async {
+            if self.state == .recording { self.stopAndTranscribe() }
+            NotificationCenter.default.removeObserver(self, name: .AVAudioEngineConfigurationChange, object: self.engine)
+            self.engine.inputNode.removeTap(onBus: 0)
+            self.engine.stop()
+            self.engine = AVAudioEngine()
+            self.tapFormat = nil
+            self.observeConfigurationChanges(of: self.engine)
+            self.isInterrupted = false
+            self.restartEngine()
+        }
+    }
+
+    private func observeConfigurationChanges(of engine: AVAudioEngine) {
+        NotificationCenter.default.addObserver(self, selector: #selector(handleEngineReset(_:)),
+                                               name: .AVAudioEngineConfigurationChange, object: engine)
     }
 
     // MARK: State
