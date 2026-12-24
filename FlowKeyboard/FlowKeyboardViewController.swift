@@ -124,7 +124,9 @@ final class FlowKeyboardViewController: UIInputViewController {
             SharedStore.markInserted(id: pending.id)
         }
 
-        let state = hasFullAccess ? SharedStore.state : .idle
+        // If the app was killed mid-dictation its state is stale; only trust
+        // it while the app's session heartbeat is live.
+        let state = (hasFullAccess && SharedStore.isSessionActive) ? SharedStore.state : .idle
         var config = UIButton.Configuration.filled()
         config.cornerStyle = .large
         config.imagePadding = 10

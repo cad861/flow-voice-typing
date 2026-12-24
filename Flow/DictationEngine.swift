@@ -35,6 +35,11 @@ final class DictationEngine: NSObject {
     private var recordingStartedAt: Date?
     private var expiryTimer: Timer?
     private var heartbeatTimer: Timer?
+    /// Format the input tap was installed with; recordings are written in it.
+    private var tapFormat: AVAudioFormat?
+    private var writeFailed = false
+    private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
+    private var isRestarting = false
 
     private override init() {
         super.init()
@@ -43,6 +48,11 @@ final class DictationEngine: NSObject {
         }
         NotificationCenter.default.addObserver(self, selector: #selector(handleInterruption(_:)),
                                                name: AVAudioSession.interruptionNotification, object: nil)
+        // Headphones/Bluetooth/sample-rate changes stop the engine; restart it.
+        NotificationCenter.default.addObserver(self, selector: #selector(handleEngineReset(_:)),
+                                               name: .AVAudioEngineConfigurationChange, object: engine)
+        NotificationCenter.default.addObserver(self, selector: #selector(handleEngineReset(_:)),
+                                               name: AVAudioSession.mediaServicesWereResetNotification, object: nil)
         SharedStore.state = .idle
         SharedStore.setSession(activeUntil: nil)
     }
@@ -88,6 +98,7 @@ final class DictationEngine: NSObject {
         expiryTimer?.invalidate()
         heartbeatTimer?.invalidate()
         SharedStore.setSession(activeUntil: nil)
+        SharedStore.keyboardAwaitingInsert = false
         if state != .processing { setState(.idle) } else { notify() }
     }
 
@@ -135,8 +146,27 @@ final class DictationEngine: NSObject {
         input.installTap(onBus: 0, bufferSize: 2048, format: format) { [weak self] buffer, _ in
             self?.handle(buffer)
         }
+        tapFormat = format
         engine.prepare()
         try engine.start()
+    }
+
+    /// Restarts the engine after it was stopped by a route/config change or
+    /// interruption. An in-progress recording is finished first, because the
+    /// audio format may have changed. Ends the session if restart fails.
+    private func restartEngine() {
+        guard isSessionActive, !isRestarting else { return }
+        isRestarting = true
+        defer { isRestarting = false }
+        if state == .recording { stopAndTranscribe() }
+        engine.stop()
+        engine.inputNode.removeTap(onBus: 0)
+        do {
+            try startEngine()
+        } catch {
+            endSession()
+            fail("The microphone stopped: \(error.localizedDescription)")
+        }
     }
 
     // MARK: Dictation
@@ -156,9 +186,15 @@ final class DictationEngine: NSObject {
             startSession { [weak self] ok in if ok { self?.startRecording() } }
             return
         }
+        if !engine.isRunning || tapFormat == nil {
+            do { try startEngine() } catch {
+                fail("Could not start the microphone: \(error.localizedDescription)")
+                return
+            }
+        }
+        guard let format = tapFormat else { return }
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("flow-\(UUID().uuidString).wav")
-        let format = engine.inputNode.outputFormat(forBus: 0)
         let settings: [String: Any] = [
             AVFormatIDKey: kAudioFormatLinearPCM,
             AVSampleRateKey: format.sampleRate,
@@ -172,6 +208,7 @@ final class DictationEngine: NSObject {
                                        commonFormat: format.commonFormat, interleaved: format.isInterleaved)
             writeLock.lock()
             audioFile = file
+            writeFailed = false
             writeLock.unlock()
             recordingURL = url
             recordingStartedAt = Date()
@@ -188,8 +225,14 @@ final class DictationEngine: NSObject {
         guard state == .recording, let url = recordingURL else { return }
         writeLock.lock()
         audioFile = nil   // closes the file
+        let failedWrite = writeFailed
         writeLock.unlock()
         recordingURL = nil
+        if failedWrite {
+            try? FileManager.default.removeItem(at: url)
+            fail("The recording could not be saved. Please try again.")
+            return
+        }
         let duration = Date().timeIntervalSince(recordingStartedAt ?? Date())
         guard duration >= 0.4 else {
             try? FileManager.default.removeItem(at: url)
@@ -197,6 +240,12 @@ final class DictationEngine: NSObject {
             return
         }
         setState(.processing)
+
+        // Keep uploading if iOS suspends the app mid-request.
+        endBackgroundTask()
+        backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "FlowTranscribe") { [weak self] in
+            self?.endBackgroundTask()
+        }
 
         Task {
             do {
@@ -207,7 +256,14 @@ final class DictationEngine: NSObject {
                 await MainActor.run { self.fail(error.localizedDescription) }
             }
             try? FileManager.default.removeItem(at: url)
+            await MainActor.run { self.endBackgroundTask() }
         }
+    }
+
+    private func endBackgroundTask() {
+        guard backgroundTask != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(backgroundTask)
+        backgroundTask = .invalid
     }
 
     private func cancelRecording() {
@@ -225,8 +281,10 @@ final class DictationEngine: NSObject {
             return
         }
         lastResult = text
+        // Only copy in-app dictations; keyboard results are typed in directly,
+        // and copying would trigger paste prompts in other apps.
+        if !SharedStore.keyboardAwaitingInsert { UIPasteboard.general.string = text }
         SharedStore.saveTranscript(text)
-        UIPasteboard.general.string = text
         extendSession()
         setState(.idle)
     }
@@ -234,6 +292,7 @@ final class DictationEngine: NSObject {
     private func fail(_ message: String) {
         lastError = message
         SharedStore.lastError = message
+        SharedStore.keyboardAwaitingInsert = false
         setState(.idle)
     }
 
@@ -241,7 +300,9 @@ final class DictationEngine: NSObject {
 
     private func handle(_ buffer: AVAudioPCMBuffer) {
         writeLock.lock()
-        if let file = audioFile { try? file.write(from: buffer) }
+        if let file = audioFile {
+            do { try file.write(from: buffer) } catch { writeFailed = true }
+        }
         let recording = audioFile != nil
         writeLock.unlock()
         guard recording, let channel = buffer.floatChannelData?[0] else { return }
@@ -256,10 +317,32 @@ final class DictationEngine: NSObject {
 
     @objc private func handleInterruption(_ note: Notification) {
         guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-              AVAudioSession.InterruptionType(rawValue: raw) == .began else { return }
+              let type = AVAudioSession.InterruptionType(rawValue: raw) else { return }
         DispatchQueue.main.async {
-            if self.state == .recording { self.stopAndTranscribe() }
-            self.endSession()
+            switch type {
+            case .began:
+                // Phone call / Siri: keep what was said so far, keep the session.
+                if self.state == .recording { self.stopAndTranscribe() }
+            case .ended:
+                guard self.isSessionActive else { return }
+                do {
+                    try AVAudioSession.sharedInstance().setActive(true)
+                    self.restartEngine()
+                } catch {
+                    self.endSession()
+                }
+            @unknown default:
+                break
+            }
+        }
+    }
+
+    @objc private func handleEngineReset(_ note: Notification) {
+        DispatchQueue.main.async {
+            // Our own restart can post another change; only act if the engine
+            // really stopped (or media services were reset).
+            if note.name == .AVAudioEngineConfigurationChange, self.engine.isRunning { return }
+            self.restartEngine()
         }
     }
 

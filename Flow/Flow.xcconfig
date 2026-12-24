@@ -8,3 +8,10 @@ WHISPERAI_API_KEY =
 ANTHROPIC_API_KEY =
 
 #include? "Secrets.xcconfig"
+
+// Test keys are only baked into Debug builds. Release (App Store/TestFlight)
+// builds never contain them; users enter keys in the app instead.
+FLOW_WHISPERAI_KEY =
+FLOW_ANTHROPIC_KEY =
+FLOW_WHISPERAI_KEY[config=Debug] = $(WHISPERAI_API_KEY)
+FLOW_ANTHROPIC_KEY[config=Debug] = $(ANTHROPIC_API_KEY)

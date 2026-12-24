@@ -32,8 +32,6 @@ enum SharedStore {
         static let heartbeat = "sessionHeartbeat"
         static let state = "dictationState"
         static let transcript = "latestTranscript"
-        static let transcriptID = "latestTranscriptID"
-        static let transcriptDate = "latestTranscriptDate"
         static let insertedID = "insertedTranscriptID"
         static let error = "lastError"
         static let awaiting = "keyboardAwaitingInsert"
@@ -75,21 +73,28 @@ enum SharedStore {
 
     // MARK: Transcript
 
+    /// Text, id and date are stored as one value so the keyboard can never
+    /// read a half-written transcript.
     static func saveTranscript(_ text: String) {
-        defaults?.set(text, forKey: Key.transcript)
-        defaults?.set(UUID().uuidString, forKey: Key.transcriptID)
-        defaults?.set(Date(), forKey: Key.transcriptDate)
+        let record: [String: Any] = ["text": text, "id": UUID().uuidString, "date": Date()]
+        defaults?.set(record, forKey: Key.transcript)
+    }
+
+    private static func transcriptRecord() -> (id: String, text: String, date: Date)? {
+        guard let record = defaults?.dictionary(forKey: Key.transcript),
+              let text = record["text"] as? String,
+              let id = record["id"] as? String,
+              let date = record["date"] as? Date else { return nil }
+        return (id, text, date)
     }
 
     /// Transcripts older than this are never auto-inserted.
     static let transcriptMaxAge: TimeInterval = 10 * 60
 
     static func latestTranscript(maxAge: TimeInterval = transcriptMaxAge) -> (id: String, text: String)? {
-        guard let text = defaults?.string(forKey: Key.transcript), !text.isEmpty,
-              let id = defaults?.string(forKey: Key.transcriptID),
-              let date = defaults?.object(forKey: Key.transcriptDate) as? Date,
-              Date().timeIntervalSince(date) <= maxAge else { return nil }
-        return (id, text)
+        guard let record = transcriptRecord(), !record.text.isEmpty,
+              Date().timeIntervalSince(record.date) <= maxAge else { return nil }
+        return (record.id, record.text)
     }
 
     /// The newest transcript the keyboard has not inserted yet.
@@ -107,7 +112,7 @@ enum SharedStore {
     /// Called by the keyboard when it starts a dictation: anything already
     /// stored counts as handled, and the next result will be typed in.
     static func beginKeyboardDictation() {
-        defaults?.set(defaults?.string(forKey: Key.transcriptID), forKey: Key.insertedID)
+        defaults?.set(transcriptRecord()?.id, forKey: Key.insertedID)
         keyboardAwaitingInsert = true
     }
 

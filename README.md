@@ -18,7 +18,7 @@ The app can also dictate on its own screen. Each result is copied to the clipboa
 1. Open `Flow.xcodeproj`. For both targets (Flow and FlowKeyboard), go to **Signing & Capabilities** and choose your Team. The App Group `group.com.flowapp.Flow` is registered automatically.
 2. API keys (choose one):
    - **In the app:** tap **API Keys** and paste your WhisperAI key (`wai_…`) and, optionally, your Anthropic key. They are stored in the iPhone's Keychain.
-   - **For testing builds:** copy `Flow/Secrets.example.xcconfig` to `Flow/Secrets.xcconfig` and fill it in. That file is gitignored. **Never commit keys, because this repo is public.**
+   - **For testing builds:** copy `Flow/Secrets.example.xcconfig` to `Flow/Secrets.xcconfig` and fill it in. That file is gitignored, and its keys are only included in Debug builds (Run from Xcode), never Release/TestFlight. **Never commit keys, because this repo is public.**
 3. Build and run on a real iPhone.
 4. On the iPhone: Settings › General › Keyboard › Keyboards › Add New Keyboard › **Flow**, then tap it and turn on **Allow Full Access**.
 
