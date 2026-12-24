@@ -2,53 +2,151 @@
 //  SharedStore.swift
 //  Shared between the Flow app and the FlowKeyboard extension.
 //
-//  The app records and transcribes; the keyboard only reads the latest
-//  transcript from the App Group and inserts it. (iOS does not allow
-//  custom keyboards to use the microphone.)
+//  How it works (same approach as Wispr Flow on iOS):
+//  iOS never gives a custom keyboard the microphone, so the Flow app runs a
+//  short "Flow session" with background audio. While a session is live, the
+//  keyboard's mic button tells the app to start/stop recording through a
+//  Darwin notification; the app transcribes (WhisperAI), cleans up the text
+//  (Claude), stores it in the App Group, and notifies the keyboard, which
+//  types it into the current text field.
 //
 
 import Foundation
 
+enum DictationState: String {
+    case idle, recording, processing
+}
+
 enum SharedStore {
     /// Must match the App Group in both .entitlements files.
     static let appGroup = "group.com.flowapp.Flow"
-    /// URL scheme registered by the Flow app (see Flow/Info.plist).
-    static let recordURL = URL(string: "flowvoice://record")!
+    /// Opens the Flow app and starts a session plus a recording.
+    static let startURL = URL(string: "flowvoice://start")!
 
-    private static let transcriptKey = "latestTranscript"
-    private static let transcriptDateKey = "latestTranscriptDate"
+    /// Darwin notification names (keyboard <-> app).
+    static let toggleNotification = "com.flowapp.Flow.toggle"
+    static let stateNotification = "com.flowapp.Flow.state"
 
-    private static var defaults: UserDefaults? {
-        UserDefaults(suiteName: appGroup)
+    private enum Key {
+        static let sessionUntil = "sessionActiveUntil"
+        static let heartbeat = "sessionHeartbeat"
+        static let state = "dictationState"
+        static let transcript = "latestTranscript"
+        static let transcriptID = "latestTranscriptID"
+        static let transcriptDate = "latestTranscriptDate"
+        static let insertedID = "insertedTranscriptID"
+        static let error = "lastError"
+        static let awaiting = "keyboardAwaitingInsert"
     }
+
+    static var defaults: UserDefaults? { UserDefaults(suiteName: appGroup) }
+
+    // MARK: Session
+
+    static func setSession(activeUntil date: Date?) {
+        defaults?.set(date, forKey: Key.sessionUntil)
+        heartbeat()
+    }
+
+    /// The app refreshes this every few seconds while it is alive, so a
+    /// keyboard can tell a live session from one whose app was killed.
+    static func heartbeat() {
+        defaults?.set(Date(), forKey: Key.heartbeat)
+    }
+
+    static var isSessionActive: Bool {
+        guard let until = defaults?.object(forKey: Key.sessionUntil) as? Date, until > Date(),
+              let beat = defaults?.object(forKey: Key.heartbeat) as? Date,
+              Date().timeIntervalSince(beat) < 15 else { return false }
+        return true
+    }
+
+    // MARK: State
+
+    static var state: DictationState {
+        get { DictationState(rawValue: defaults?.string(forKey: Key.state) ?? "") ?? .idle }
+        set { defaults?.set(newValue.rawValue, forKey: Key.state) }
+    }
+
+    static var lastError: String? {
+        get { defaults?.string(forKey: Key.error) }
+        set { defaults?.set(newValue, forKey: Key.error) }
+    }
+
+    // MARK: Transcript
 
     static func saveTranscript(_ text: String) {
-        defaults?.set(text, forKey: transcriptKey)
-        defaults?.set(Date(), forKey: transcriptDateKey)
+        defaults?.set(text, forKey: Key.transcript)
+        defaults?.set(UUID().uuidString, forKey: Key.transcriptID)
+        defaults?.set(Date(), forKey: Key.transcriptDate)
     }
 
-    static func latestTranscript() -> String? {
-        guard let text = defaults?.string(forKey: transcriptKey), !text.isEmpty else { return nil }
-        return text
-    }
-
-    /// Transcripts older than this are ignored by the keyboard.
+    /// Transcripts older than this are never auto-inserted.
     static let transcriptMaxAge: TimeInterval = 10 * 60
 
-    /// The latest transcript, or nil if it is older than maxAge.
-    static func latestTranscript(maxAge: TimeInterval) -> String? {
-        guard let text = latestTranscript(),
-              let date = latestTranscriptDate(),
+    static func latestTranscript(maxAge: TimeInterval = transcriptMaxAge) -> (id: String, text: String)? {
+        guard let text = defaults?.string(forKey: Key.transcript), !text.isEmpty,
+              let id = defaults?.string(forKey: Key.transcriptID),
+              let date = defaults?.object(forKey: Key.transcriptDate) as? Date,
               Date().timeIntervalSince(date) <= maxAge else { return nil }
-        return text
+        return (id, text)
     }
 
-    static func latestTranscriptDate() -> Date? {
-        defaults?.object(forKey: transcriptDateKey) as? Date
+    /// The newest transcript the keyboard has not inserted yet.
+    static func pendingTranscript() -> (id: String, text: String)? {
+        guard let latest = latestTranscript(),
+              latest.id != defaults?.string(forKey: Key.insertedID) else { return nil }
+        return latest
     }
 
-    static func clearTranscript() {
-        defaults?.removeObject(forKey: transcriptKey)
-        defaults?.removeObject(forKey: transcriptDateKey)
+    static func markInserted(id: String) {
+        defaults?.set(id, forKey: Key.insertedID)
+        keyboardAwaitingInsert = false
+    }
+
+    /// Called by the keyboard when it starts a dictation: anything already
+    /// stored counts as handled, and the next result will be typed in.
+    static func beginKeyboardDictation() {
+        defaults?.set(defaults?.string(forKey: Key.transcriptID), forKey: Key.insertedID)
+        keyboardAwaitingInsert = true
+    }
+
+    /// Set when dictation was started from the keyboard, so only those
+    /// results are typed in automatically (not ones dictated in the app).
+    static var keyboardAwaitingInsert: Bool {
+        get { defaults?.bool(forKey: Key.awaiting) ?? false }
+        set { defaults?.set(newValue, forKey: Key.awaiting) }
+    }
+}
+
+/// Cross-process signals between the app and the keyboard.
+final class DarwinNotifier {
+    static let shared = DarwinNotifier()
+    private var handlers: [String: () -> Void] = [:]
+    private var observerPointer: UnsafeRawPointer { UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque()) }
+
+    static func post(_ name: String) {
+        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
+                                             CFNotificationName(name as CFString), nil, nil, true)
+    }
+
+    /// One handler per name; it runs on the main queue.
+    func observe(_ name: String, handler: @escaping () -> Void) {
+        let isNew = handlers[name] == nil
+        handlers[name] = handler
+        guard isNew else { return }
+        let callback: CFNotificationCallback = { _, _, cfName, _, _ in
+            guard let raw = cfName?.rawValue else { return }
+            let name = raw as String
+            DispatchQueue.main.async { DarwinNotifier.shared.handlers[name]?() }
+        }
+        CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), observerPointer,
+                                        callback, name as CFString, nil, .deliverImmediately)
+    }
+
+    func stopObserving(_ name: String) {
+        handlers[name] = nil
+        CFNotificationCenterRemoveObserver(CFNotificationCenterGetDarwinNotifyCenter(), observerPointer,
+                                           CFNotificationName(name as CFString), nil)
     }
 }

@@ -2,6 +2,11 @@
 //  WhisperService.swift
 //  Flow
 //
+//  Speech-to-text with WhisperAI (https://whisperai.com/whisper-api/docs):
+//  1. POST /v1/upload with the raw audio bytes  -> upload_url
+//  2. POST /v1/transcript {audio_url}           -> id
+//  3. GET  /v1/transcript/{id} until "completed" -> text
+//
 
 import Foundation
 
@@ -9,14 +14,18 @@ enum WhisperError: LocalizedError {
     case missingAPIKey
     case fileError
     case apiError(status: Int, message: String)
+    case transcriptionFailed(String)
+    case timedOut
     case invalidResponse
 
     var errorDescription: String? {
         switch self {
-        case .missingAPIKey: return "Add your OpenAI API key first (key button)."
+        case .missingAPIKey: return "Add your WhisperAI API key in the Flow app (Keys)."
         case .fileError: return "The recording could not be read."
-        case .apiError(let status, let message): return "Whisper error \(status): \(message)"
-        case .invalidResponse: return "Unexpected response from Whisper."
+        case .apiError(let status, let message): return "WhisperAI error \(status): \(message)"
+        case .transcriptionFailed(let message): return "Transcription failed: \(message)"
+        case .timedOut: return "Transcription took too long. Try again."
+        case .invalidResponse: return "Unexpected response from WhisperAI."
         }
     }
 }
@@ -24,61 +33,68 @@ enum WhisperError: LocalizedError {
 final class WhisperService {
 
     static let shared = WhisperService()
-    static let apiKeyAccount = "openai-api-key"
 
-    private let endpoint = URL(string: "https://api.openai.com/v1/audio/transcriptions")!
-
-    private init() {}
-
-    var hasAPIKey: Bool { KeychainHelper.load(account: Self.apiKeyAccount)?.isEmpty == false }
+    private let baseURL = URL(string: "https://api.whisperai.com/v1")!
+    private let session: URLSession = {
+        let config = URLSessionConfiguration.default
+        config.timeoutIntervalForRequest = 60
+        return URLSession(configuration: config)
+    }()
 
     func transcribe(audioURL: URL) async throws -> String {
-        guard let apiKey = KeychainHelper.load(account: Self.apiKeyAccount), !apiKey.isEmpty else {
-            throw WhisperError.missingAPIKey
-        }
-        guard let audioData = try? Data(contentsOf: audioURL), !audioData.isEmpty else {
-            throw WhisperError.fileError
-        }
+        guard let apiKey = APIKeys.key(.whisperAI) else { throw WhisperError.missingAPIKey }
+        guard let audio = try? Data(contentsOf: audioURL), !audio.isEmpty else { throw WhisperError.fileError }
 
-        let boundary = "Boundary-\(UUID().uuidString)"
-        var request = URLRequest(url: endpoint)
-        request.httpMethod = "POST"
-        request.timeoutInterval = 60
-        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-        request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+        // 1. Upload
+        var upload = URLRequest(url: baseURL.appendingPathComponent("upload"))
+        upload.httpMethod = "POST"
+        upload.setValue(apiKey, forHTTPHeaderField: "Authorization")
+        upload.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
+        let uploadJSON = try await send(upload, body: audio)
+        guard let uploadURL = uploadJSON["upload_url"] as? String else { throw WhisperError.invalidResponse }
 
-        var body = Data()
-        func append(_ string: String) { body.append(Data(string.utf8)) }
+        // 2. Create the transcript job
+        var create = URLRequest(url: baseURL.appendingPathComponent("transcript"))
+        create.httpMethod = "POST"
+        create.setValue(apiKey, forHTTPHeaderField: "Authorization")
+        create.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        let body = try JSONSerialization.data(withJSONObject: ["audio_url": uploadURL, "punctuate": true, "format_text": true])
+        let job = try await send(create, body: body)
+        guard let id = job["id"] as? String else { throw WhisperError.invalidResponse }
 
-        append("--\(boundary)\r\n")
-        append("Content-Disposition: form-data; name=\"model\"\r\n\r\n")
-        append("whisper-1\r\n")
-
-        append("--\(boundary)\r\n")
-        append("Content-Disposition: form-data; name=\"file\"; filename=\"recording.m4a\"\r\n")
-        append("Content-Type: audio/m4a\r\n\r\n")
-        body.append(audioData)
-        append("\r\n")
-
-        append("--\(boundary)--\r\n")
-        request.httpBody = body
-
-        let (data, response) = try await URLSession.shared.data(for: request)
-
-        guard let http = response as? HTTPURLResponse else { throw WhisperError.invalidResponse }
-        guard http.statusCode == 200 else {
-            var message = String(data: data, encoding: .utf8) ?? "Unknown error"
-            if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-               let error = json["error"] as? [String: Any],
-               let text = error["message"] as? String {
-                message = text
+        // 3. Poll (short dictations usually finish in 2–5 s)
+        var poll = URLRequest(url: baseURL.appendingPathComponent("transcript").appendingPathComponent(id))
+        poll.setValue(apiKey, forHTTPHeaderField: "Authorization")
+        let deadline = Date().addingTimeInterval(90)
+        while Date() < deadline {
+            let result = try await send(poll, body: nil)
+            switch result["status"] as? String {
+            case "completed":
+                let text = (result["text"] as? String) ?? ""
+                return text.trimmingCharacters(in: .whitespacesAndNewlines)
+            case "error":
+                throw WhisperError.transcriptionFailed((result["error"] as? String) ?? "unknown error")
+            default:
+                try await Task.sleep(nanoseconds: 700_000_000)
             }
+        }
+        throw WhisperError.timedOut
+    }
+
+    private func send(_ request: URLRequest, body: Data?) async throws -> [String: Any] {
+        let (data, response): (Data, URLResponse)
+        if let body {
+            (data, response) = try await session.upload(for: request, from: body)
+        } else {
+            (data, response) = try await session.data(for: request)
+        }
+        guard let http = response as? HTTPURLResponse else { throw WhisperError.invalidResponse }
+        let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+        guard (200..<300).contains(http.statusCode) else {
+            let message = (json?["error"] as? String) ?? String(data: data, encoding: .utf8) ?? "Unknown error"
             throw WhisperError.apiError(status: http.statusCode, message: message)
         }
-        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let text = json["text"] as? String else {
-            throw WhisperError.invalidResponse
-        }
-        return text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let json else { throw WhisperError.invalidResponse }
+        return json
     }
 }

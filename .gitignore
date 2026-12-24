@@ -71,3 +71,6 @@ CodeInjection
 swiftgen.yml
 
 # SwiftFormat
+
+# Local API keys
+Flow/Secrets.xcconfig

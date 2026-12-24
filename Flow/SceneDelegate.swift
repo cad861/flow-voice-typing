@@ -8,32 +8,34 @@ import UIKit
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
-    private let flowViewController = FlowViewController()
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = flowViewController
+        window.rootViewController = FlowViewController()
         window.makeKeyAndVisible()
         self.window = window
 
-        // Launched from the keyboard's "Record" button.
         if let url = connectionOptions.urlContexts.first?.url {
-            handle(url: url)
+            handle(url)
         }
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         if let url = URLContexts.first?.url {
-            handle(url: url)
+            handle(url)
         }
     }
 
-    private func handle(url: URL) {
-        guard url.scheme == SharedStore.recordURL.scheme, url.host == "record" else { return }
-        // Let the view finish appearing before starting the audio session.
-        DispatchQueue.main.async { [weak self] in
-            self?.flowViewController.startRecordingIfIdle()
+    /// flowvoice://start — sent by the keyboard's mic button when no session
+    /// is running. Starts a session and begins recording immediately, so the
+    /// user can swipe back to their app and keep talking.
+    private func handle(_ url: URL) {
+        guard url.scheme == SharedStore.startURL.scheme, url.host == "start" else { return }
+        DispatchQueue.main.async {
+            DictationEngine.shared.startSession { ok in
+                if ok { DictationEngine.shared.startRecording() }
+            }
         }
     }
 }

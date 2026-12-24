@@ -18,6 +18,9 @@
 		3780CDDFA87E3C939F81678F /* FlowKeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C717DCD557ABDD4E704B037A /* FlowKeyboardViewController.swift */; };
 		C5CACA5955A5E6CFC223889C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4EAC6C648890C94B1536B62B /* Assets.xcassets */; };
 		885367B167C6185CCFA90CC0 /* FlowKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8BA5D3B8FE7D677D19179D7E /* FlowKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7787A0ACEF3AB8FD4898A43C /* APIKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B856B76CBADC2638EB3D6DC /* APIKeys.swift */; };
+		1FBEF699F907F4682950600F /* CleanupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 442BEEAAE198035C5265E1AF /* CleanupService.swift */; };
+		7887C4743C7D545664A1AF1B /* DictationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42B5033C268BE94A73193C3C /* DictationEngine.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,6 +63,10 @@
 		C717DCD557ABDD4E704B037A /* FlowKeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowKeyboardViewController.swift; sourceTree = "<group>"; };
 		E91B10309CA167FDF65D9132 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E78A7245EFA520F9BA49B1E4 /* FlowKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FlowKeyboard.entitlements; sourceTree = "<group>"; };
+		7B856B76CBADC2638EB3D6DC /* APIKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeys.swift; sourceTree = "<group>"; };
+		442BEEAAE198035C5265E1AF /* CleanupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanupService.swift; sourceTree = "<group>"; };
+		42B5033C268BE94A73193C3C /* DictationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationEngine.swift; sourceTree = "<group>"; };
+		C1B5097384CB26B625EB777E /* Flow.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Flow.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,8 +106,12 @@
 				3A7C2E79C0FCA9CC716C1DFF /* WaveformView.swift */,
 				D30826A0CE31C9948B8B7468 /* WhisperService.swift */,
 				760E196693E26A3438134B96 /* KeychainHelper.swift */,
+				42B5033C268BE94A73193C3C /* DictationEngine.swift */,
+				442BEEAAE198035C5265E1AF /* CleanupService.swift */,
+				7B856B76CBADC2638EB3D6DC /* APIKeys.swift */,
 				4EAC6C648890C94B1536B62B /* Assets.xcassets */,
 				AD1DBDAEB0917E064C2FCF3E /* Info.plist */,
+				C1B5097384CB26B625EB777E /* Flow.xcconfig */,
 				3C9DFF7C893A36164A02E0A2 /* Flow.entitlements */,
 			);
 			path = Flow;
@@ -238,6 +249,9 @@
 				6F2DE35D174256047ACDF318 /* WaveformView.swift in Sources */,
 				00061676A1C0D875D0AC56F3 /* WhisperService.swift in Sources */,
 				BAD35504355F3F68062F61BD /* KeychainHelper.swift in Sources */,
+				7887C4743C7D545664A1AF1B /* DictationEngine.swift in Sources */,
+				1FBEF699F907F4682950600F /* CleanupService.swift in Sources */,
+				7787A0ACEF3AB8FD4898A43C /* APIKeys.swift in Sources */,
 				FBBD929743FFA292FC40523C /* SharedStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -308,6 +322,7 @@
 		};
 		18072FA40F77611435FE4400 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = C1B5097384CB26B625EB777E /* Flow.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Flow/Flow.entitlements;
@@ -330,6 +345,7 @@
 		};
 		3A839BD519C3F73086F48792 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = C1B5097384CB26B625EB777E /* Flow.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Flow/Flow.entitlements;

@@ -1,0 +1,10 @@
+// Flow.xcconfig — build settings for the Flow app target.
+//
+// For testing, put your API keys in Flow/Secrets.xcconfig (gitignored; copy
+// Secrets.example.xcconfig). They are copied into Info.plist at build time.
+// Keys typed into the app's "API Keys" screen take priority.
+
+WHISPERAI_API_KEY =
+ANTHROPIC_API_KEY =
+
+#include? "Secrets.xcconfig"

@@ -2,264 +2,214 @@
 //  FlowViewController.swift
 //  Flow
 //
-//  Records audio, transcribes it with Whisper, and shares the result with
-//  the keyboard extension through the App Group.
+//  Home screen: start/stop a Flow session, dictate in-app, see the last
+//  result, and manage API keys.
 //
 
 import UIKit
-import AVFoundation
 
 final class FlowViewController: UIViewController {
 
-    // MARK: UI
+    private let engine = DictationEngine.shared
 
+    private let titleLabel = UILabel()
+    private let sessionLabel = UILabel()
+    private let sessionButton = UIButton(type: .system)
     private let statusLabel = UILabel()
     private let waveformView = WaveformView()
-    private let recordButton = UIButton(type: .system)
+    private let micButton = UIButton(type: .system)
     private let transcriptView = UITextView()
     private let copyButton = UIButton(type: .system)
-    private let apiKeyButton = UIButton(type: .system)
-
-    // MARK: State
-
-    private var recorder: AVAudioRecorder?
-    private var meterTimer: Timer?
-    private var isTranscribing = false
-    private var isRecording: Bool { recorder?.isRecording ?? false }
-
-    private let recordingURL = FileManager.default.temporaryDirectory
-        .appendingPathComponent("flow-recording.m4a")
-
-    // MARK: Lifecycle
+    private let keysButton = UIButton(type: .system)
+    private let helpLabel = UILabel()
+    private var countdownTimer: Timer?
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
         buildUI()
-        transcriptView.text = SharedStore.latestTranscript() ?? ""
-        updateUI()
-        if !WhisperService.shared.hasAPIKey {
-            setStatus("Tap “API Key” to add your OpenAI key.")
+        engine.onChange = { [weak self] in self?.updateUI() }
+        engine.onLevel = { [weak self] level in self?.waveformView.add(level: level) }
+        countdownTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            self?.updateSessionLabel()
         }
+        updateUI()
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if APIKeys.key(.whisperAI) == nil { showKeys() }
+    }
+
+    // MARK: UI
+
     private func buildUI() {
-        let titleLabel = UILabel()
         titleLabel.text = "Flow"
         titleLabel.font = .systemFont(ofSize: 34, weight: .bold)
 
-        statusLabel.font = .preferredFont(forTextStyle: .subheadline)
-        statusLabel.textColor = .secondaryLabel
-        statusLabel.numberOfLines = 0
-        statusLabel.textAlignment = .center
+        sessionLabel.font = .preferredFont(forTextStyle: .subheadline)
+        sessionLabel.textColor = .secondaryLabel
+        sessionLabel.numberOfLines = 0
 
-        var recordConfig = UIButton.Configuration.filled()
-        recordConfig.cornerStyle = .capsule
-        recordConfig.buttonSize = .large
-        recordButton.configuration = recordConfig
-        recordButton.addTarget(self, action: #selector(recordTapped), for: .touchUpInside)
+        sessionButton.addTarget(self, action: #selector(sessionTapped), for: .touchUpInside)
+
+        statusLabel.font = .preferredFont(forTextStyle: .headline)
+        statusLabel.textAlignment = .center
+        statusLabel.numberOfLines = 0
+
+        micButton.addTarget(self, action: #selector(micTapped), for: .touchUpInside)
 
         transcriptView.font = .preferredFont(forTextStyle: .body)
-        transcriptView.layer.cornerRadius = 12
-        transcriptView.backgroundColor = .secondarySystemBackground
-        transcriptView.textContainerInset = UIEdgeInsets(top: 12, left: 8, bottom: 12, right: 8)
         transcriptView.isEditable = false
+        transcriptView.backgroundColor = .secondarySystemBackground
+        transcriptView.layer.cornerRadius = 12
+        transcriptView.textContainerInset = UIEdgeInsets(top: 12, left: 8, bottom: 12, right: 8)
 
-        copyButton.setTitle("Copy", for: .normal)
+        var copyConfig = UIButton.Configuration.gray()
+        copyConfig.title = "Copy"
+        copyConfig.image = UIImage(systemName: "doc.on.doc")
+        copyConfig.imagePadding = 6
+        copyButton.configuration = copyConfig
         copyButton.addTarget(self, action: #selector(copyTapped), for: .touchUpInside)
-        apiKeyButton.setTitle("API Key", for: .normal)
-        apiKeyButton.addTarget(self, action: #selector(apiKeyTapped), for: .touchUpInside)
 
-        let bottomRow = UIStackView(arrangedSubviews: [apiKeyButton, UIView(), copyButton])
-        bottomRow.axis = .horizontal
+        var keysConfig = UIButton.Configuration.gray()
+        keysConfig.title = "API Keys"
+        keysConfig.image = UIImage(systemName: "key.fill")
+        keysConfig.imagePadding = 6
+        keysButton.configuration = keysConfig
+        keysButton.addTarget(self, action: #selector(showKeys), for: .touchUpInside)
 
-        let stack = UIStackView(arrangedSubviews: [titleLabel, waveformView, recordButton, statusLabel, transcriptView, bottomRow])
+        helpLabel.font = .preferredFont(forTextStyle: .footnote)
+        helpLabel.textColor = .secondaryLabel
+        helpLabel.numberOfLines = 0
+        helpLabel.text = """
+        Use Flow in any app: Settings › General › Keyboard › Keyboards › Add › Flow, \
+        then turn on Allow Full Access. In any text field, switch to the Flow keyboard and \
+        tap the mic. The first tap opens Flow to start a session; swipe back and keep \
+        talking, then tap the mic again to insert the text.
+        """
+
+        let buttonRow = UIStackView(arrangedSubviews: [copyButton, keysButton])
+        buttonRow.spacing = 12
+        buttonRow.distribution = .fillEqually
+
+        let stack = UIStackView(arrangedSubviews: [titleLabel, sessionLabel, sessionButton, waveformView,
+                                                   statusLabel, micButton, transcriptView, buttonRow, helpLabel])
         stack.axis = .vertical
-        stack.spacing = 16
+        stack.spacing = 14
+        stack.setCustomSpacing(4, after: titleLabel)
         stack.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(stack)
+
+        let scroll = UIScrollView()
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        scroll.alwaysBounceVertical = true
+        view.addSubview(scroll)
+        scroll.addSubview(stack)
 
         let guide = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
-            stack.topAnchor.constraint(equalTo: guide.topAnchor, constant: 16),
-            stack.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 20),
-            stack.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -20),
-            stack.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -16),
-            waveformView.heightAnchor.constraint(equalToConstant: 80),
-            recordButton.heightAnchor.constraint(equalToConstant: 56),
-            transcriptView.heightAnchor.constraint(greaterThanOrEqualToConstant: 120)
+            scroll.topAnchor.constraint(equalTo: guide.topAnchor),
+            scroll.bottomAnchor.constraint(equalTo: guide.bottomAnchor),
+            scroll.leadingAnchor.constraint(equalTo: guide.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: guide.trailingAnchor),
+            stack.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor, constant: 16),
+            stack.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor, constant: -16),
+            stack.leadingAnchor.constraint(equalTo: scroll.frameLayoutGuide.leadingAnchor, constant: 20),
+            stack.trailingAnchor.constraint(equalTo: scroll.frameLayoutGuide.trailingAnchor, constant: -20),
+            waveformView.heightAnchor.constraint(equalToConstant: 64),
+            micButton.heightAnchor.constraint(equalToConstant: 64),
+            transcriptView.heightAnchor.constraint(greaterThanOrEqualToConstant: 140),
+            buttonRow.heightAnchor.constraint(equalToConstant: 44)
         ])
     }
 
-    // MARK: Public
+    private func updateUI() {
+        updateSessionLabel()
 
-    /// Called when the keyboard opens the app via flowvoice://record.
-    func startRecordingIfIdle() {
-        guard !isRecording, !isTranscribing else { return }
-        requestPermissionAndRecord()
+        var sessionConfig: UIButton.Configuration = engine.isSessionActive ? .gray() : .tinted()
+        sessionConfig.title = engine.isSessionActive ? "End Flow session" : "Start Flow session"
+        sessionButton.configuration = sessionConfig
+
+        var mic = UIButton.Configuration.filled()
+        mic.cornerStyle = .capsule
+        mic.imagePadding = 8
+        switch engine.state {
+        case .recording:
+            mic.title = "Stop"
+            mic.image = UIImage(systemName: "stop.fill")
+            mic.baseBackgroundColor = .systemRed
+            statusLabel.text = "Listening…"
+        case .processing:
+            mic.title = "Working…"
+            mic.image = UIImage(systemName: "hourglass")
+            mic.baseBackgroundColor = .systemGray
+            statusLabel.text = "Transcribing and cleaning up…"
+        case .idle:
+            mic.title = "Dictate"
+            mic.image = UIImage(systemName: "mic.fill")
+            mic.baseBackgroundColor = .systemBlue
+            statusLabel.text = engine.lastError ?? (engine.lastResult == nil ? "Tap Dictate and start talking." : "Copied to clipboard.")
+        }
+        micButton.configuration = mic
+        micButton.isEnabled = engine.state != .processing
+        statusLabel.textColor = (engine.state == .idle && engine.lastError != nil) ? .systemRed : .label
+        waveformView.barColor = engine.state == .recording ? .systemRed : .systemBlue
+        if engine.state != .recording { waveformView.reset() }
+
+        if let result = engine.lastResult { transcriptView.text = result }
+        copyButton.isEnabled = !(transcriptView.text ?? "").isEmpty
+    }
+
+    private func updateSessionLabel() {
+        let cleanup = CleanupService.shared.isConfigured ? "Claude clean-up on" : "Claude clean-up off (no key)"
+        if engine.isSessionActive, let end = engine.sessionEndsAt {
+            let remaining = max(0, Int(end.timeIntervalSinceNow))
+            sessionLabel.text = "Flow session active · ends in \(remaining / 60):\(String(format: "%02d", remaining % 60)) · \(cleanup)"
+        } else {
+            sessionLabel.text = "No session. The keyboard mic starts one automatically. · \(cleanup)"
+        }
     }
 
     // MARK: Actions
 
-    @objc private func recordTapped() {
-        if isRecording {
-            stopAndTranscribe()
-        } else if !isTranscribing {
-            requestPermissionAndRecord()
-        }
+    @objc private func sessionTapped() {
+        if engine.isSessionActive { engine.endSession() } else { engine.startSession() }
+    }
+
+    @objc private func micTapped() {
+        guard APIKeys.key(.whisperAI) != nil else { showKeys(); return }
+        engine.toggle()
     }
 
     @objc private func copyTapped() {
-        guard let text = transcriptView.text, !text.isEmpty else { return }
-        UIPasteboard.general.string = text
-        setStatus("Copied.")
+        UIPasteboard.general.string = transcriptView.text
+        statusLabel.text = "Copied to clipboard."
     }
 
-    @objc private func apiKeyTapped() {
-        let alert = UIAlertController(title: "OpenAI API Key",
-                                      message: "Stored in the Keychain on this device only.",
+    @objc private func showKeys() {
+        let alert = UIAlertController(title: "API Keys",
+                                      message: "WhisperAI does the transcription. Claude (Anthropic) cleans up the text and is optional. Keys are stored in this iPhone's Keychain.",
                                       preferredStyle: .alert)
         alert.addTextField { field in
-            field.placeholder = "sk-..."
+            field.placeholder = "WhisperAI key (wai_…)"
+            field.text = KeychainHelper.load(account: APIKeys.Kind.whisperAI.rawValue)
             field.isSecureTextEntry = true
-            field.autocorrectionType = .no
             field.autocapitalizationType = .none
+            field.autocorrectionType = .no
+        }
+        alert.addTextField { field in
+            field.placeholder = "Anthropic key (sk-ant-…), optional"
+            field.text = KeychainHelper.load(account: APIKeys.Kind.anthropic.rawValue)
+            field.isSecureTextEntry = true
+            field.autocapitalizationType = .none
+            field.autocorrectionType = .no
         }
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
         alert.addAction(UIAlertAction(title: "Save", style: .default) { [weak self, weak alert] _ in
-            let key = alert?.textFields?.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            guard !key.isEmpty else { return }
-            let saved = KeychainHelper.save(key, account: WhisperService.apiKeyAccount)
-            self?.setStatus(saved ? "API key saved." : "Could not save the API key.")
+            APIKeys.save(alert?.textFields?[0].text ?? "", for: .whisperAI)
+            APIKeys.save(alert?.textFields?[1].text ?? "", for: .anthropic)
+            self?.updateUI()
         })
         present(alert, animated: true)
-    }
-
-    // MARK: Recording
-
-    private func requestPermissionAndRecord() {
-        let handler: (Bool) -> Void = { [weak self] granted in
-            DispatchQueue.main.async {
-                if granted {
-                    self?.startRecording()
-                } else {
-                    self?.setStatus("Microphone access is off. Enable it in Settings › Flow.")
-                }
-            }
-        }
-        if #available(iOS 17.0, *) {
-            AVAudioApplication.requestRecordPermission(completionHandler: handler)
-        } else {
-            AVAudioSession.sharedInstance().requestRecordPermission(handler)
-        }
-    }
-
-    private func startRecording() {
-        do {
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth])
-            try session.setActive(true)
-
-            let settings: [String: Any] = [
-                AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
-                AVSampleRateKey: 16_000,
-                AVNumberOfChannelsKey: 1,
-                AVEncoderAudioQualityKey: AVAudioQuality.medium.rawValue
-            ]
-            let recorder = try AVAudioRecorder(url: recordingURL, settings: settings)
-            recorder.isMeteringEnabled = true
-            guard recorder.record() else {
-                setStatus("Could not start recording.")
-                return
-            }
-            self.recorder = recorder
-            waveformView.reset()
-            startMetering()
-            setStatus("Listening… tap Stop when done.")
-        } catch {
-            setStatus("Audio error: \(error.localizedDescription)")
-        }
-        updateUI()
-    }
-
-    private func startMetering() {
-        meterTimer?.invalidate()
-        meterTimer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
-            guard let self, let recorder = self.recorder, recorder.isRecording else { return }
-            recorder.updateMeters()
-            let decibels = recorder.averagePower(forChannel: 0)   // -160...0
-            let level = CGFloat(max(0, min(1, (decibels + 50) / 50)))
-            self.waveformView.add(level: level)
-        }
-    }
-
-    private func stopAndTranscribe() {
-        meterTimer?.invalidate()
-        meterTimer = nil
-        recorder?.stop()
-        recorder = nil
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-
-        isTranscribing = true
-        setStatus("Transcribing…")
-        updateUI()
-
-        let url = recordingURL
-        Task { [weak self] in
-            do {
-                let text = try await WhisperService.shared.transcribe(audioURL: url)
-                await MainActor.run { self?.finish(with: text) }
-            } catch {
-                await MainActor.run { self?.fail(with: error) }
-            }
-        }
-    }
-
-    private func finish(with text: String) {
-        isTranscribing = false
-        transcriptView.text = text
-        if text.isEmpty {
-            setStatus("No speech detected.")
-        } else {
-            SharedStore.saveTranscript(text)
-            UIPasteboard.general.string = text
-            setStatus("Done. Switch back and tap Insert on the Flow keyboard (also copied).")
-        }
-        try? FileManager.default.removeItem(at: recordingURL)
-        updateUI()
-    }
-
-    private func fail(with error: Error) {
-        isTranscribing = false
-        try? FileManager.default.removeItem(at: recordingURL)
-        setStatus(error.localizedDescription)
-        updateUI()
-    }
-
-    // MARK: UI state
-
-    private func setStatus(_ text: String) {
-        statusLabel.text = text
-    }
-
-    private func updateUI() {
-        var config = recordButton.configuration ?? .filled()
-        if isRecording {
-            config.title = "Stop"
-            config.image = UIImage(systemName: "stop.fill")
-            config.baseBackgroundColor = .systemRed
-        } else if isTranscribing {
-            config.title = "Transcribing…"
-            config.image = nil
-            config.baseBackgroundColor = .systemGray
-        } else {
-            config.title = "Record"
-            config.image = UIImage(systemName: "mic.fill")
-            config.baseBackgroundColor = .systemBlue
-        }
-        config.imagePadding = 8
-        recordButton.configuration = config
-        recordButton.isEnabled = !isTranscribing
-        copyButton.isEnabled = !(transcriptView.text ?? "").isEmpty
     }
 }
